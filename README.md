@@ -1,0 +1,132 @@
+# Vibe UI
+
+A skill that helps AI coding agents design, review and improve user interfaces: app screens, dashboards, forms, landing pages, phone layouts, motion and interface text.
+
+The agent gets a short map, 21 topic files with the details that are easy to get wrong, and scripts that open the real page and measure it. It works in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format, with any web stack and with native apps.
+
+## Install
+
+**The easy way.** Paste this into your AI agent (Claude Code, Codex, Cursor or another one that can run commands):
+
+```text
+Install the skill from https://github.com/imrishabhchauhan/vibe-ui for all my projects. Then tell me in three lines how to use it.
+```
+
+**With one command.** `-g` means all your projects. Leave it out to install in the current project only.
+
+```bash
+npx skills add imrishabhchauhan/vibe-ui -g
+```
+
+**As a Claude Code plugin.**
+
+```bash
+claude plugin install vibe-ui --marketplace imrishabhchauhan/vibe-ui
+```
+
+**In the Claude app, without a terminal.** Download `vibe-ui.zip` from the [latest release](https://github.com/imrishabhchauhan/vibe-ui/releases/latest). In Claude, open Plugins, then Add, then Upload skill (or Upload plugin), and choose the file.
+
+Start a new session after the install. The scripts need Node 22 or later and an installed Chrome, Edge or Chromium. They install nothing. Without them the agent still has all the topic files.
+
+<details>
+<summary>Update, remove, and notes for agents</summary>
+
+|                    | Update                                 | Remove                                    |
+| ------------------ | -------------------------------------- | ----------------------------------------- |
+| `npx skills`       | `npx skills update vibe-ui -g`         | `npx skills remove vibe-ui -g`            |
+| Claude Code plugin | `claude plugin update vibe-ui@vibe-ui` | `claude plugin uninstall vibe-ui@vibe-ui` |
+| Claude app         | Upload the new zip                     | Remove it in Plugins                      |
+
+If you are an agent that installs this for a user, run `npx -y skills add imrishabhchauhan/vibe-ui -g -y`. It asks no questions. Then check that `SKILL.md` is in the folder that the command prints, and tell the user to start a new session.
+
+</details>
+
+## Use
+
+Ask in your own words. The skill starts when the work has something that people will see.
+
+| You say                                 | The agent does                                                                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| "What is wrong with this pricing page?" | Looks at the real page and lists the faults, worst first. It changes no files                       |
+| "Clean up the orders table on phones."  | Fixes what was asked and shows the result                                                           |
+| "Add a page to invite team members."    | Builds it from the parts your product already has, with its empty, slow and failed states           |
+| "Build me a platform to share tools."   | Writes a short brief with questions and waits for your yes. Then one finished screen, then the rest |
+
+To call it by name, type `/vibe-ui` in Claude Code or `$vibe-ui` in Codex. Do this with small models: they often do not start a skill by themselves.
+
+## Scripts
+
+They also work without an agent. Run any of them with `--help`.
+
+| Script                                    | What it does                                                                                                                                                                      |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `look.mjs`                                | Opens a page at phone and laptop size, takes pictures, and checks overflow, contrast, tap targets, keyboard focus, layout shift, reduced motion, forced colors and console errors |
+| `scan.mjs`                                | Finds source patterns that break later, in most web stacks                                                                                                                        |
+| `contrast.mjs`                            | Checks one color pair and suggests the nearest one that passes                                                                                                                    |
+| `measure.mjs`                             | Lists the type, colors and spacing that a page really uses                                                                                                                        |
+| `lottie-inspect.mjs`, `lottie-render.mjs` | Check and draw Lottie files                                                                                                                                                       |
+
+```
+$ node look.mjs pricing.html
+
+overflow (1): page is wider than the screen. Needs: no sideways scroll from 320 to 1920px. See layout.
+  320-722  section.plan:nth-of-type(2) "Team $24 a month Start with Team"  404px too wide at 320
+
+contrast (1): text is hard to read. Needs: 4.5, or 3 for text of 24px, or 18.67px bold. See color.
+  1440, 390  p.note "Billed yearly. Cancel any time."  2.50 (needs 4.5)  #9aa5b1 on #ffffff, 14px/400
+
+focus (1): keyboard focus cannot be seen. Needs: a visible change on focus. See accessibility.
+  1440  button.close  nothing changes on focus
+
+Not checked: hover, menus, dialogs and anything behind a click; other states and data; a real phone;
+how it sounds in a screen reader; if it looks good.
+```
+
+The report of `look.mjs` says what was not checked. The scripts find faults; the agent still has to look at the pictures and judge.
+
+## What it covers
+
+Reviews, taste and direction, layout, type, color, surfaces, motion, gestures, product demos, phones, states, forms, overlays, app screens, data and charts, sign-up and payment flows, accessibility, words, landing pages, and notes for React, Next.js, Tailwind, Vue, Svelte, Astro, server templates, Swift, Kotlin, React Native and Flutter.
+
+An agent opens one to three of these files for a normal job, not all of them.
+
+## Your own taste
+
+Rules in your project always win. The agent reads your agent instructions file and `DESIGN.md`. For your taste in all your projects, write `~/.vibe-ui/TASTE.md`: colors you never want, button shapes, the tone of texts. Your rules come before the defaults of the skill.
+
+## Does it help?
+
+We measured it on 23 December 2026 with 168 short work requests, eight for each topic file. Each one tests one rule and does not hint at it.
+
+| Right answers    | Without | With the topic file |
+| ---------------- | ------- | ------------------- |
+| Claude Opus 5.6  | 92%     | 99.7%               |
+| Claude Haiku 5.5 | 65%     | 97%                 |
+
+We also gave Opus 46 of these requests with the skill installed and never named: 22 that it had missed at least once and 24 that it had passed. It went from 74% to 92%.
+
+Limits of this test:
+
+- A model wrote the requests from the rules of the skill, and a model judged the answers.
+- In nine whole tasks, one run each, Opus did about as well without the skill in eight. The ninth was "build me a platform": with the skill the agent wrote a brief and asked first ($0.13), without it the agent built at once ($2.75).
+- Small models often do not start a skill by themselves. On the 32 hardest requests for this skill and [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance), Haiku got 23% alone, 39% with the skills installed and 67% when we called them by name.
+
+You can run the public cases in [`evals`](evals) yourself.
+
+## Contributing
+
+Issues and pull requests are welcome. Each fact lives in one file and has a source or a test in [`docs/sources`](docs/sources). A new line must say something that a strong model gets wrong without it.
+
+```bash
+npm install
+npm run check   # structure, sizes, one home per topic
+npm test        # opens real pages, needs Chrome, Edge or Chromium
+```
+
+## Credits
+
+Some rules come from the open skills of [Emil Kowalski](https://github.com/emilkowalski/skills), [Jakub Krehel](https://github.com/jakubkrehel/skills) and [Julien Thibeaut](https://github.com/ibelick/skills), used under the MIT License. The habit of proving a claim before you write it down owes much to the writing of [Lauren Tan](https://github.com/poteto).
+
+## License
+
+[MIT](LICENSE) © Rishabh Chauhan. The skill folder has its own [license file](skills/vibe-ui/LICENSE.txt) with the notices of the authors above.

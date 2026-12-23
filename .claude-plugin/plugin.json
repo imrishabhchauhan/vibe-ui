@@ -1,0 +1,14 @@
+{
+  "name": "vibe-ui",
+  "displayName": "Vibe UI",
+  "version": "1.0.0",
+  "description": "Audit, build and improve user interfaces in any stack, with scripts that measure the real page.",
+  "author": {
+    "name": "Rishabh Chauhan",
+    "url": "https://github.com/imrishabhchauhan"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-ui",
+  "repository": "https://github.com/imrishabhchauhan/vibe-ui",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "design-engineering", "accessibility", "frontend"]
+}

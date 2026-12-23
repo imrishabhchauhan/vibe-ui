@@ -1,0 +1,36 @@
+{
+  "name": "vibe-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A skill that teaches AI coding agents to audit, build and improve user interfaces, with scripts that measure the real page.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/check-skill.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\"",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "yaml": "^2.0.0"
+  },
+  "keywords": [
+    "agent-skill",
+    "skills",
+    "ui",
+    "ux",
+    "design-engineering",
+    "accessibility",
+    "frontend"
+  ],
+  "author": "Rishabh Chauhan (https://github.com/imrishabhchauhan)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imrishabhchauhan/vibe-ui.git"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-ui#readme",
+  "bugs": "https://github.com/imrishabhchauhan/vibe-ui/issues"
+}

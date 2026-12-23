@@ -1,0 +1,14 @@
+{
+  "name": "vibe-ui",
+  "description": "Audit, build and improve user interfaces in any stack, with scripts that measure the real page.",
+  "owner": {
+    "name": "Rishabh Chauhan"
+  },
+  "plugins": [
+    {
+      "name": "vibe-ui",
+      "source": "./",
+      "description": "Audit, build and improve user interfaces in any stack, with scripts that measure the real page."
+    }
+  ]
+}
