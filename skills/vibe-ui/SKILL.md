@@ -4,14 +4,14 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Vibe UI
 
 This file is only a map. **Two steps come first, before you write or answer:**
 
 1. **Read the rules that win over this skill:** the project's agent instructions, `DESIGN.md` and `.vibe-ui/TASTE.md`, then the user's own `~/.vibe-ui/TASTE.md`. Look in the home folder every time; no file there is fine. The project's rules win over the user's.
-2. **Find the row that fits in section 4 and open its file,** also when the answer looks clear. The files hold the browser facts, values and checks that the usual answer gets wrong; this map does not. Several rows fit almost any screen: take the one for the fault you were told about or the part most likely to go wrong, at most three. Come back when a check fails. A name such as `states` means `references/states.md`.
+2. **Find the row that fits in section 4 and open its file,** also when the answer looks clear. The files hold the facts, values and checks that the usual answer gets wrong; this map does not. Several rows fit almost any screen: take the one for the fault you were told about or the part most likely to go wrong, at most three. Come back when a check fails. A name such as `states` means `references/states.md`.
 
 ## 1. Pick the mode from the user's words
 
@@ -23,18 +23,20 @@ This file is only a map. **Two steps come first, before you write or answer:**
 | Add a screen or part to an existing product | **Build.** Copy the nearest finished screen: its parts, spacing, words | Every state of it working |
 | A new product, or a page with no look yet | **New.** Section 3 | A brief and a yes, then one finished screen, then the rest |
 
-A small change that was asked for (one text, one color, one spacing, one control that changes no data) needs no report: open the one file that fits, change it, look at it, done. With the exact text or value given, open none: change it, search for it elsewhere, also in labels for screen readers and translations, and look once. A shared token, or a button that deletes, sends or pays, is not a small job.
+A small change (one text, one color, one spacing, one control that changes no data) needs no report: open the one file that fits, change it, look at it, done. With the exact text or value given, open none: change it, search for it elsewhere, also in labels for screen readers and translations, and look once. A shared token, or a button that deletes, sends or pays, is not a small job.
+
+**Where this skill ends.** Seconds to load, slow clicks, typing or scrolling, bytes and cost belong to `vibe-performance`, if it is installed. A part that stutters or jumps, and what people see while they wait, stay here.
 
 ## 2. Before you change anything
 
-- **Reuse first.** Look for the component, token or text that already does this. A second version of an existing button is a fault.
-- **See it running.** Start the app and look at the real screen at phone and laptop width. If you cannot, say so. On a live system stop before anything sends, pays, deletes or changes real data, and report that step as not tested.
+- **Reuse first.** Look for the component, token or text that already does this.
+- **See it running.** Start the app and look at the real screen at phone and laptop width. On a live system stop before anything sends, pays, deletes or changes real data, and report that step as not tested.
 
-**Ask** only when the answer changes what you build and you cannot find it in the code, the screen or the notes: who it is for, the one thing people must be able to do, the look, a brand color that fails contrast, removing something people use. Ask everything at once: 1 to 4 questions, your recommendation first, with the question tool if you have one. Go on with what does not depend on it. Decide the rest and list those choices at the end.
+**Ask** only when the answer changes what you build and you cannot find it in the code, the screen or the notes: who it is for, the one thing people must be able to do, the look, a brand color that fails contrast, removing something people use. Ask everything at once: 1 to 4 questions, your recommendation first, with the question tool if you have one. Go on with what does not depend on it. Decide the rest.
 
 ## 3. New product or page
 
-**A whole product from a short wish** ("make a platform for X"): your first answer is a brief, not code. This also holds when you run without a chat: a wrong guess costs days.
+**A whole product from a short wish** ("make a platform for X"): your first answer is a brief, not code, also when you run without a chat.
 1. Write the brief in about 10 lines: who uses it and where, the main job, the first screen, what is left out, what content is real. Use the product document if there is one.
 2. Add 2 to 5 questions on what would change the product (money, trust and safety, the law, sign-in, the look), each with your suggested answer. **Stop there: no files and no project setup until a yes.**
 3. The user said "no questions" or "just build it"? That is the yes: write the brief with your assumptions marked, then go on.
@@ -71,11 +73,10 @@ For both: choose the direction (open `taste`), list the screens with their state
 
 ## 5. Easy to miss on any screen
 
-- Real data is long, missing, zero or ten times more. Feed it the worst case, not the demo row (`states`).
-- A failed request must not look like an empty list, and "Saved" must be true (`states`).
+- Real data is long, missing, zero or ten times more: feed it the worst case. A failed request must not look like an empty list, and "Saved" must be true (`states`).
 - After a dialog closes, a row is deleted or a page changes, focus has a place to go (`overlays`, `accessibility`).
 - On a phone: hover that sticks, zoom on small fields, a bar under the keyboard (`mobile`).
-- Text on the screen speaks to the person using it. It does not describe the design, the request or the code (`words`).
+- Text on the screen speaks to the person using it, not about the design, the request or the code (`words`).
 - Numbers, names, logos and quotes are real, or marked as missing (`landing`).
 - Work screens stand still when they open. Motion answers something the person did (`motion`).
 
@@ -100,7 +101,7 @@ They are in this skill's folder, not in the project: run `node <folder of this f
 | `node scripts/contrast.mjs "#777 on #fff"` | One color pair |
 | `node scripts/measure.mjs <url>` | The type, color and spacing a page really uses |
 
-- Open the pictures and judge them before you read the numbers: what leads, what is crowded, what looks unfinished. Fix, look again. For looks, two rounds, then report what is still weak. A task that fails is not finished after two rounds.
+- Open the pictures and judge them before you read the numbers: what leads, what is crowded, what looks unfinished. Fix, look again. For looks, two rounds, then report what is still weak; a task that fails is not finished then.
 - Confirm a finding on the screen. A clean run proves only its own rules, and exit code 2 means not checked.
 - Pages behind a log-in: `--storage` or `--header`, see `--help`. Never type a secret into a command, and delete pictures of signed-in pages after the job.
 

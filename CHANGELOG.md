@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Says where this skill ends and Vibe Performance begins, so that one job starts one skill.
+
 ## 1.0.0
 
 - One short map and 21 topic files. Each rule has one home, and a check keeps it that way.
