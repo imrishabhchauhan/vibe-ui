@@ -9,6 +9,7 @@
 | motion | Fill mode `forwards` or `both` ending on a transform traps fixed children and overrides `:hover` and `:active` transforms; `backwards` does not; `will-change: transform` traps too | Test: a fixed full-screen child measured 884 by 0 instead of 900 by 700 | 2026-12-23 |
 | motion | `0fr` row needs a child with `min-height: 0`, `overflow: hidden`, no padding or border | Test: 16 px padding left 32 px, border left 2 px | 2026-12-23 |
 | motion | `interpolate-size` is Chromium only; Firefox does not transition `display` | BCD | 2026-12-23 |
+| motion | Keyframes restart at their first frame when a menu is closed halfway: 41% open to 100% open in one frame. The same on two public component sites | Test: `interrupt.mjs`; the test cases follow `interrupt-ui` by Emil Kowalski (MIT, https://github.com/emilkowalski/skills) | 2026-12-24 |
 | motion | A redirected transition starts from zero speed; so does a `linear()` spring | Test: position per frame after a new target at one third | 2026-12-23 |
 | motion | `animation: none` never fires `animationend`; 0.01 ms does | Test | 2026-12-23 |
 | motion | A CSS reset does not stop Web Animations, GSAP or Motion | Test; https://gsap.com/resources/a11y | 2026-12-23 |
