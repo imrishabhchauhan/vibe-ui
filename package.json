@@ -1,6 +1,6 @@
 {
   "name": "vibe-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "A skill that teaches AI coding agents to audit, build and improve user interfaces, with scripts that measure the real page.",
   "type": "module",

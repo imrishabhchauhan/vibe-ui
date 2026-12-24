@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Says where this skill ends and Vibe SEO begins. The rules on bots, languages and structured data moved there.
+
 ## 1.1.0
 
 - New topic files: `ai-chat` (scroll position while text streams, stop and retry, message box), `editor` (rich text, photo grids, box selection, resizable panels) and `stack-native` (Expo, React Native, SwiftUI, Compose, Flutter).
