@@ -401,6 +401,14 @@ export const CASES = {
       page(`<div class="bar">${`<button aria-label="Tool">${CROSS}</button>`.repeat(7)}</div>`, BAR),
       page(`<div class="bar"><button>${CROSS} Tools</button><button aria-label="Send">${CROSS}</button></div>`, BAR),
     ],
+    [
+      'signs from a font; slider dots, story pictures and links to other sites are no tools',
+      page(`<div class="bar">${'<button aria-label="Tool">\u2708</button>'.repeat(5)}</div>`, BAR),
+      page(
+        `<div class="bar">${'<button class="dot" aria-label="Go to page"></button>'.repeat(6)}</div><div class="bar">${'<button aria-label="Watch story"><img src="/picture.svg" alt="" width="48" height="48"></button>'.repeat(5)}</div><div class="bar">${`<a href="https://example.com/us" aria-label="Us elsewhere">${CROSS}</a>`.repeat(5)}</div>`,
+        `${BAR} .dot { width: 24px; height: 24px; min-height: 0; border: 0; border-radius: 50%; background: #06c }`,
+      ),
+    ],
   ],
   'tight-button': [
     [

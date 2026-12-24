@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- `look.mjs` no longer lists slider dots, story pictures and logos of other sites as icons without names.
+
 ## 1.2.0
 
 - New topic file `second-look`: after the first draft of a screen the agent goes once through a dozen habits that make it look generated, each with the limit where the rule stops. Examples: the same chip on every row, a greeting as a title, tiles that count the list below them, a row with only a small "View", a tiny close button, seven icons without names, a total far from its button, a dialog that opens a dialog, a loading form shorter than the result.
