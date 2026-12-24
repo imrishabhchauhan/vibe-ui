@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Names the new sister skill Vibe Researcher and says what it does.
+
 ## 1.2.1
 
 - `look.mjs` no longer lists slider dots, story pictures and logos of other sites as icons without names.
