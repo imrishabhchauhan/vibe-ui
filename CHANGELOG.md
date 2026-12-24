@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Names all four sister skills, says what each of them decides, and in which order they work on one job. Asked to check everything, it starts each one that fits and gives one list.
+- For a page that people find through search, the brief of Vibe SEO comes first. Labels and errors follow the names and forbidden words in `VOICE.md`.
+- The README shows how the skills work together. A check on every change finds a missing or wrong reference.
+
 ## 1.1.1
 
 - Says where this skill ends and Vibe SEO begins. The rules on bots, languages and structured data moved there.

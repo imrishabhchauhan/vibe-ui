@@ -27,6 +27,8 @@ claude plugin install vibe-ui --marketplace imrishabhchauhan/vibe-ui
 
 **In the Claude app, without a terminal.** Download `vibe-ui.zip` from the [latest release](https://github.com/imrishabhchauhan/vibe-ui/releases/latest). In Claude, open Plugins, then Add, then Upload skill (or Upload plugin), and choose the file.
 
+**The whole family with one command.** See [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+
 Start a new session after the install. The scripts need Node 22 or later and an installed Chrome, Edge or Chromium. They install nothing. Without them the agent still has all the topic files.
 
 <details>
@@ -57,7 +59,7 @@ To call it by name, type `/vibe-ui` in Claude Code or `$vibe-ui` in Codex. Do th
 
 ## The family
 
-Each skill says where it ends, so one job starts one skill. They also work alone.
+Each skill has one job. It says where that job ends and which skill goes on. A job with several sides starts several of them. Each one also works alone.
 
 | You say                                                                                | Skill                                                                    |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -68,6 +70,14 @@ Each skill says where it ends, so one job starts one skill. They also work alone
 | "Why are we not on Google?" "We change our domain." "ChatGPT never names us."          | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 |
 
 All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+
+**How Vibe UI works with the others:**
+
+- **A public page:** Vibe SEO says first what people search and what the page must answer. Vibe Copywriting writes the sentences. Vibe UI decides the order, the look, the pictures and the form.
+- **Words on the screen,** such as buttons and errors, belong to Vibe UI. They follow the names, the spelling and the forbidden words in your voice file for Vibe Copywriting, if you have one.
+- **Sign-in, uploads, payments:** Vibe Security decides what is allowed and what a message may reveal. Vibe UI decides how the screen looks and reads.
+- **Something is slow:** a page that loads slowly belongs to Vibe Performance. A menu that stutters stays here.
+- **A full check** with several of them gives one list: each fault once, the worst first.
 
 ## Scripts
 
