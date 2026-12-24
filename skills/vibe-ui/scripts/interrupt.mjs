@@ -26,10 +26,14 @@ const FIX = {
 const script = readFileSync(new URL('./lib/interrupt-page.js', import.meta.url), 'utf8');
 const plain = (text) => String(text).replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ');
 
-async function click(page, { x, y }) {
+// All events go out at once and in order: the answers are only waited for at the end.
+function click(page, { x, y }, times = 1) {
   const event = { x, y, button: 'left', clickCount: 1 };
-  await page.send('Input.dispatchMouseEvent', { ...event, type: 'mousePressed', buttons: 1 });
-  await page.send('Input.dispatchMouseEvent', { ...event, type: 'mouseReleased' });
+  const both = [
+    { ...event, type: 'mousePressed', buttons: 1 },
+    { ...event, type: 'mouseReleased' },
+  ];
+  return Promise.all(Array.from({ length: times }, () => both.map((e) => page.send('Input.dispatchMouseEvent', e))).flat());
 }
 
 // Opens or closes, and says if anything happened. Closing: a click on the trigger or on what covers it, else Escape.
@@ -125,21 +129,18 @@ async function checkTrigger(page, selector, index) {
   else result.notes.push('closing is too short or not driven by the browser: not interrupted');
   await reset(false);
 
-  // Five quick clicks from shut must end open. Not possible when the open layer covers the trigger.
+  // Two clicks at the same moment from shut must end shut. Sent without waiting, so a slow computer changes nothing.
   if (covered || close !== press)
     result.notes.push('quick clicks not tested: the open layer covers the trigger, or a click does not close it');
   else if (!(await page.call('isOpen'))) {
     await page.call('begin');
-    for (let i = 0; i < 5; i += 1) {
-      await press();
-      await sleep(70);
-    }
+    await click(page, spot, 2);
     await page.call('settled', 400, 4000);
-    if (!(await page.call('isOpen')))
+    if (await page.call('isOpen'))
       result.findings.push({
         rule: 'lock',
         what: result.trigger,
-        measured: 'five quick clicks end shut, not open: a click was ignored or an old timer closed it',
+        measured: 'two quick clicks end open, not shut: the second one was ignored',
       });
   }
   return result;

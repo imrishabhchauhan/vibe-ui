@@ -50,7 +50,7 @@ test('keyframes that restart are a jump, in both directions; a transition is not
   assert.match(good.out, /Turns around from where it is[\s\S]*Not checked: /);
 });
 
-test('a lock that swallows quick clicks is found', async () => {
+test('a lock that swallows a quick second click is found', async () => {
   const locked = await check('/lock', '--json');
   assert.equal(locked.code, 1, locked.out);
   assert.deepEqual(rules(locked), ['lock']);
