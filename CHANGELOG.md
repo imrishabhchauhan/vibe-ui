@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Screens are built for a million users and twenty years: tried with 3 entries and with 300,000, with long names, five roles and longer languages. Search and pages come from the server, and the place of the main action, its word and the address stay.
+
 ## 1.1.2
 
 - Names all four sister skills, says what each of them decides, and in which order they work on one job. Asked to check everything, it starts each one that fits and gives one list.
