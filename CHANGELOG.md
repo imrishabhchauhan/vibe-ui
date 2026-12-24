@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A button that waits keeps its size. A spinner that adds to or replaces the label moves the next button, so a second click can hit "Cancel".
+
 ## 1.3.0
 
 - New script `interrupt.mjs`: opens and closes menus, dialogs and accordions like a person who changes their mind halfway, and measures every frame. It finds panels that jump, clicks that are ignored, and layers that still block the page while they close. The idea comes from the skill `interrupt-ui` by Emil Kowalski.
