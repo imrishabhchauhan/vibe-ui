@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.1
 
+- Names the new sister skill Vibe Marketing and says what it does.
 - A button that waits keeps its size. A spinner that adds to or replaces the label moves the next button, so a second click can hit "Cancel".
 
 ## 1.3.0
