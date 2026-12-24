@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New topic files: `ai-chat` (scroll position while text streams, stop and retry, message box), `editor` (rich text, photo grids, box selection, resizable panels) and `stack-native` (Expo, React Native, SwiftUI, Compose, Flutter).
+- New in the older files: skip link, range selection in tables, relative times, focus on load on phones, swipe back beside a scrolling list, sliders in a Base UI drawer.
+- Says where this skill ends and Vibe Security and Vibe Copywriting begin.
+
 ## 1.0.1
 
 - Says where this skill ends and Vibe Performance begins, so that one job starts one skill.

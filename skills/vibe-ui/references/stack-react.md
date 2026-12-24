@@ -49,6 +49,7 @@ Checked December 2026 with React 19.3, Next.js 16.5, Tailwind 4.3, Base UI 1.10,
 - Base UI needs `isolation: isolate` on the app root so popups stay on top. In iOS 26 Safari a `fixed` backdrop leaves strips beside the browser bars: use `absolute`, with `position: relative` on `body`.
 - `render` (Base UI) and `asChild` (Radix) need a child that passes on `ref` and all props. In Base UI add `nativeButton={false}` when the result is not a `<button>`. Style a link as a button; do not render a link through `Button`.
 - Base UI: `focusableWhenDisabled` keeps focus on a button that is saving. Tooltips do not open on touch; for an info icon use a popover with `openOnHover`.
+- A slider or map inside a Base UI drawer drags the drawer too. Set `data-base-ui-swipe-ignore` on its wrapper.
 - Hidden tab panels unmount and lose typed text unless `keepMounted` (Base UI) or `forceMount` (Radix, then hide the inactive panel yourself by `data-state`).
 
 ### Motion

@@ -1,8 +1,8 @@
 ---
 name: states
-owns: [loading, skeleton or spinner, empty, error, partial data, offline, no permission, stale data, optimistic updates, honest saving, success, streaming output, worst-case data]
-open_when: "a screen fetches, saves, streams, or can be empty, slow, wrong or blocked"
-not_here: {zero and missing values: data, field errors and drafts: forms, toasts and dialogs: overlays, wording: words, reserved space and skeleton bar height: layout, live regions: accessibility}
+owns: [loading, skeleton or spinner, empty, error, partial data, offline, no permission, stale data, optimistic updates, honest saving, success, worst-case data]
+open_when: "a screen fetches or saves, or can be empty, slow, wrong or blocked"
+not_here: {zero and missing values: data, field errors and drafts: forms, toasts and dialogs: overlays, wording: words, answers that stream in: ai-chat, space kept free: layout, live regions: accessibility}
 ---
 # States
 ## Decide
@@ -48,11 +48,6 @@ not_here: {zero and missing values: data, field errors and drafts: forms, toasts
 - A spinner inside a button that fades when disabled is invisible. Keep the pending button at full strength.
 - Show data age only when the data is not live and its age can change a decision, or after a failed refresh. Otherwise the timestamp is noise.
 
-### Streaming
-- Follow new text only while the reader is at the live end. Scrolling up, selecting text or moving focus stops it; show "Jump to latest". Put a new question near the top of the view so the answer grows below it.
-- Stop keeps the partial text and marks it stopped. A dropped connection keeps it too, marked incomplete, with Retry.
-- Half a link, table or code fence renders as broken markup. Hold a block back until it closes.
-
 ## Defaults
 - The control reacts at once. Region spinners and skeletons wait about 300 ms, then stay at least 300 ms, so fast answers do not flash.
 - Button spinner: 16 to 20 px, 3:1 against the button.
@@ -75,5 +70,4 @@ Feed it at the data boundary behind a development-only `?data=worst`, never by e
 - Hold loading open to inspect it. A timed delay hides the state you want to see.
 - Delay the answer for "ab", then type "abc". Fail: results for "ab" stay.
 - Slow network, press the action twice, reload during the save. Fail: two records, or "Saved" with nothing stored.
-- Scroll up while text streams. Fail: the view moves.
 - Search the code: `catch` returning an empty list, `?? []` feeding an empty state, "Saved" set before the awaited call.

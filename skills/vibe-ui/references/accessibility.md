@@ -30,6 +30,8 @@ not_here: {contrast numbers and forced colors: color, dialog focus return: overl
 - Tab does not scroll to an element that is inside the viewport but under a fixed bar, so focus is hidden (2.4.11: fully hidden fails; partly hidden is a smaller fault). Fix it with scroll padding (see layout).
 - While a `showModal()` dialog is open, live regions outside it leave the accessibility tree, so "Saved" is silent. Put a status region inside the dialog.
 - An `inert` ancestor also blocks a popover inside it. A `<dialog>` opened with `showModal()` escapes; a custom one does not.
+- With a long navigation before the content, the first Tab stop is a link "Skip to content" to `<main id="content" tabindex="-1">`, hidden until it has focus.
+- `order` and `row-reverse` move the picture only. Tab and screen readers follow the HTML: write it in reading order.
 - `display: contents` on a button makes it unfocusable in Chromium.
 - `aria-hidden="true"` around something focusable leaves a silent tab stop. Use `inert` for off-screen slides and closed drawers.
 - Not every browser makes a scroll area without focusable children reachable by keyboard. Add `tabindex="0"`, `role="region"` and a name.

@@ -2,7 +2,7 @@
 
 A skill that helps AI coding agents design, review and improve user interfaces: app screens, dashboards, forms, landing pages, phone layouts, motion and interface text.
 
-The agent gets a short map, 21 topic files with the details that are easy to get wrong, and scripts that open the real page and measure it. It works in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format, with any web stack and with native apps.
+The agent gets a short map, 24 topic files with the details that are easy to get wrong, and scripts that open the real page and measure it. It works in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format, with any web stack and with native apps.
 
 ## Install
 
@@ -55,14 +55,18 @@ Ask in your own words. The skill starts when the work has something that people 
 
 To call it by name, type `/vibe-ui` in Claude Code or `$vibe-ui` in Codex. Do this with small models: they often do not start a skill by themselves.
 
-## Vibe UI or Vibe Performance?
+## The family
 
-| You say                                                                                                 | Skill                                                                    |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| "The menu stutters when it opens." "The home page looks dated." "Show something while the table loads." | Vibe UI                                                                  |
-| "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our cloud bill doubled."            | [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance) |
+Each skill says where it ends, so one job starts one skill. They also work alone.
 
-You can install both. Each one says where it ends, so one job starts one skill. We checked this on 23 December 2026 with Claude Opus 5.6 and both skills installed: 12 of 12 plain requests started only the right one. "Slow and ugly, fix both" starts both.
+| You say                                                                                | Skill                                                                    |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| "The menu stutters when it opens." "The home page looks dated." "Name this button."    | Vibe UI                                                                  |
+| "The page takes 6 seconds to open." "Typing lags with 5,000 rows." "Our bill doubled." | [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance) |
+| "Can other customers open this?" "Our key leaked." "Add coupon codes."                 | [Vibe Security](https://github.com/imrishabhchauhan/vibe-security)       |
+| "Write the sales page." "Shorten this email." "This sounds like AI."                   | [Vibe Copywriting](https://github.com/imrishabhchauhan/vibe-copywriting) |
+
+All four with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
 
 ## Scripts
 
@@ -96,7 +100,7 @@ The report of `look.mjs` says what was not checked. The scripts find faults; the
 
 ## What it covers
 
-Reviews, taste and direction, layout, type, color, surfaces, motion, gestures, product demos, phones, states, forms, overlays, app screens, data and charts, sign-up and payment flows, accessibility, words, landing pages, and notes for React, Next.js, Tailwind, Vue, Svelte, Astro, server templates, Swift, Kotlin, React Native and Flutter.
+Reviews, taste and direction, layout, type, color, surfaces, motion, gestures, product demos, phones, states, forms, overlays, app screens, data and charts, sign-up and payment flows, accessibility, words, landing pages, AI chat, text editors and galleries, phone apps, and notes for React, Next.js, Tailwind, Vue, Svelte, Astro, server templates, Expo, SwiftUI, Compose and Flutter.
 
 An agent opens one to three of these files for a normal job, not all of them.
 
@@ -115,7 +119,9 @@ We measured it on 23 December 2026 with 168 short work requests, eight for each 
 
 We also gave Opus 46 of these requests with the skill installed and never named: 22 that it had missed at least once and 24 that it had passed. It went from 74% to 92%.
 
-Limits of this test:
+For version 1.1 we added 17 requests on 24 December 2026: a chat screen, a photo gallery, an editor, a phone form, a table and others. All points right in every run: Haiku 1 of 17 without the topic file and 13 with it. Opus had missed five of them, and got all five with it.
+
+Limits of these tests:
 
 - A model wrote the requests from the rules of the skill, and a model judged the answers.
 - In nine whole tasks, one run each, Opus did about as well without the skill in eight. The ninth was "build me a platform": with the skill the agent wrote a brief and asked first ($0.13), without it the agent built at once ($2.75).

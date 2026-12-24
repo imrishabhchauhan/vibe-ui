@@ -22,6 +22,7 @@ not_here: {marketing copy and headlines: landing, hints and placeholders and val
 - Do not glue fragments around a value or a link. Use one string with placeholders, so word order can change.
 - Join lists with `Intl.ListFormat`. Do not change case in code; "İ" and "ß" break.
 - Use the reader's locale and time zone for dates: `03/04/2026` is two different days. Name the month, and show the zone when people in other zones share it.
+- "5 minutes ago" turns into a date after about a week, and starts with "Just now", never "0 minutes ago". The exact time stays reachable: `<time datetime>` with a title, or a tap.
 - Server and browser format in different zones. The text changes after load, or the day is wrong near midnight. Format in one known zone, or only in the browser with its space kept.
 
 ### Wording that misleads

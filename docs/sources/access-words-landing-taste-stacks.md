@@ -1,4 +1,4 @@
-# Sources: accessibility, words, landing, taste, stack-react, stack-other
+# Sources: accessibility, words, landing, taste, stack-react, stack-other, stack-native
 
 For maintainers. Not loaded by agents. All rows checked 2026-12-23. "Test" means run by the author in headless Edge 159 (Chromium) on Windows 11, or in Node 24. Other browser engines were not tested.
 
@@ -61,17 +61,17 @@ For maintainers. Not loaded by agents. All rows checked 2026-12-23. "Test" means
 | stack-other | Svelte transitions ignore CSS reduced-motion rules; local by default; `prefersReducedMotion` | https://svelte.dev/docs/svelte/transition ; https://svelte.dev/docs/svelte/svelte-motion | 2026-12-23 |
 | stack-other | SvelteKit announcer, focus to `body`, `data-sveltekit-reset` | https://svelte.dev/docs/kit/accessibility ; https://svelte.dev/docs/kit/link-options | 2026-12-23 |
 | stack-other | Astro islands, `rootMargin`, fallback slot, scripts run once, scoped styles | https://docs.astro.build/en/reference/directives-reference/ ; https://docs.astro.build/en/guides/view-transitions/ ; https://docs.astro.build/en/guides/styling/ | 2026-12-23 |
-| stack-other | React Native safe area, live region, `hitSlop`, font scaling | https://reactnative.dev/docs/safeareaview ; https://reactnative.dev/docs/accessibility ; https://reactnative.dev/docs/pressable ; https://reactnative.dev/docs/text ; https://reactnative.dev/docs/accessibilityinfo | 2026-12-23 |
-| stack-other | Reanimated follows the system setting by default | https://docs.swmansion.com/react-native-reanimated/docs/guides/accessibility/ | 2026-12-23 |
-| stack-other | SwiftUI custom font scaling, `ScaledMetric`, reduce motion, content shape | https://developer.apple.com/documentation/swiftui/font/custom(_:size:) ; https://developer.apple.com/documentation/swiftui/font/custom(_:fixedsize:) ; https://developer.apple.com/documentation/swiftui/scaledmetric ; https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion ; https://developer.apple.com/documentation/swiftui/view/contentshape(_:eofill:) | 2026-12-23 |
-| stack-other | 44 by 44 pt on iOS | https://developer.apple.com/design/human-interface-guidelines/buttons | 2026-12-23 |
-| stack-other | Compose 48dp, touch expansion, `minimumInteractiveComponentSize`, merged semantics | https://developer.android.com/develop/ui/compose/accessibility/api-defaults | 2026-12-23 |
-| stack-other | Edge-to-edge enforced, no opt-out at API 36; orientation locks ignored from 600dp | https://developer.android.com/about/versions/15/behavior-changes-15 ; https://developer.android.com/about/versions/16/behavior-changes-16 | 2026-12-23 |
-| stack-other | `Scaffold` provides insets but does not apply them to content | https://developer.android.com/develop/ui/compose/system/material-insets | 2026-12-23 |
-| stack-other | Flutter controller behavior, iOS reduce motion flag, guideline tests | https://api.flutter.dev/flutter/animation/AnimationBehavior.html ; https://api.flutter.dev/flutter/dart-ui/AccessibilityFeatures/reduceMotion.html ; https://docs.flutter.dev/ui/accessibility/accessibility-testing | 2026-12-23 |
+| stack-native | React Native safe area, live region, `hitSlop`, font scaling | https://reactnative.dev/docs/safeareaview ; https://reactnative.dev/docs/accessibility ; https://reactnative.dev/docs/pressable ; https://reactnative.dev/docs/text ; https://reactnative.dev/docs/accessibilityinfo | 2026-12-23 |
+| stack-native | Reanimated follows the system setting by default | https://docs.swmansion.com/react-native-reanimated/docs/guides/accessibility/ | 2026-12-23 |
+| stack-native | SwiftUI custom font scaling, `ScaledMetric`, reduce motion, content shape | https://developer.apple.com/documentation/swiftui/font/custom(_:size:) ; https://developer.apple.com/documentation/swiftui/font/custom(_:fixedsize:) ; https://developer.apple.com/documentation/swiftui/scaledmetric ; https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion ; https://developer.apple.com/documentation/swiftui/view/contentshape(_:eofill:) | 2026-12-23 |
+| stack-native | 44 by 44 pt on iOS | https://developer.apple.com/design/human-interface-guidelines/buttons | 2026-12-23 |
+| stack-native | Compose 48dp, touch expansion, `minimumInteractiveComponentSize`, merged semantics | https://developer.android.com/develop/ui/compose/accessibility/api-defaults | 2026-12-23 |
+| stack-native | Edge-to-edge enforced, no opt-out at API 36; orientation locks ignored from 600dp | https://developer.android.com/about/versions/15/behavior-changes-15 ; https://developer.android.com/about/versions/16/behavior-changes-16 | 2026-12-23 |
+| stack-native | `Scaffold` provides insets but does not apply them to content | https://developer.android.com/develop/ui/compose/system/material-insets | 2026-12-23 |
+| stack-native | Flutter controller behavior, iOS reduce motion flag, guideline tests | https://api.flutter.dev/flutter/animation/AnimationBehavior.html ; https://api.flutter.dev/flutter/dart-ui/AccessibilityFeatures/reduceMotion.html ; https://docs.flutter.dev/ui/accessibility/accessibility-testing | 2026-12-23 |
 | accessibility | Fully hidden focus fails 2.4.11, partly hidden does not; text spacing includes paragraphs at 2em; a session can be extended at least ten times; pause, stop or hide | https://www.w3.org/TR/WCAG22/ | 2026-12-23 |
 | landing | Duplicates and versions with parameters point to the preferred address | https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls | 2026-12-23 |
-| stack-other | Edge to edge and orientation rules hold for apps that target API 36 on Android 16, with exceptions | https://developer.android.com/about/versions/16/behavior-changes-16 | 2026-12-23 |
+| stack-native | Edge to edge and orientation rules hold for apps that target API 36 on Android 16, with exceptions | https://developer.android.com/about/versions/16/behavior-changes-16 | 2026-12-23 |
 | words | Polish has a fourth plural form for fractions | Test, Node 24, `Intl.PluralRules` | 2026-12-23 |
 | forms | A disabled fieldset does not disable the controls in its first legend | https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fe-disabled | 2026-12-23 |
 

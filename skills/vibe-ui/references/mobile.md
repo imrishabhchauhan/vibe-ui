@@ -1,8 +1,8 @@
 ---
 name: mobile
 owns: [viewport units, safe areas, on-screen keyboard, tap feedback and hover on touch, input zoom, pull to refresh, scroll chaining, browser bar color, installed web apps]
-open_when: "a screen runs on a phone or tablet, or something is cut off, covered, zoomed or stuck on touch"
-not_here: {breakpoints and what moves where: layout, drag and swipe: gestures, target size and zoom rules: accessibility, dialog or sheet: overlays, field types: forms, phone form of work screens: app-screens}
+open_when: "a web screen runs on a phone or tablet, or something is cut off, covered, zoomed or stuck on touch"
+not_here: {breakpoints and what moves where: layout, drag and swipe: gestures, target size and zoom rules: accessibility, dialog or sheet: overlays, a native app: stack-native, field types: forms, phone form of work screens: app-screens}
 ---
 # Mobile
 ## Decide
@@ -20,7 +20,7 @@ not_here: {breakpoints and what moves where: layout, drag and swipe: gestures, t
 | Page jumps in size while scrolling | `dvh` changes as the bars move | Not on parts of a scrolling page |
 | Page zooms in when a field gets focus | iPhone zooms on text under 16px | 16px or more in every `input`, `select`, `textarea` on touch. Do not block zoom: it fails WCAG 1.4.4, and iPhone ignores it |
 | Content under the notch or home bar | `env(safe-area-inset-*)` is 0 without a setting | `viewport-fit=cover`, then `padding: max(16px, env(...))` |
-| Scrolling a sheet scrolls the page behind | Scroll chaining | `overscroll-behavior: contain` on the scroller |
+| Scrolling a sheet scrolls the page behind | Scroll chaining | `overscroll-behavior-y: contain` on the scroller. The short form also stops the swipe that goes back |
 | Pulling down reloads the app | Browser pull to refresh | `overscroll-behavior-y: none` on `html`, only for app shells |
 | Long press on a button selects its text | Default selection | `user-select: none` with the `-webkit-` form, on controls only, never on content |
 | Double tap on a stepper zooms | Double-tap zoom | `touch-action: manipulation` |
@@ -30,6 +30,7 @@ not_here: {breakpoints and what moves where: layout, drag and swipe: gestures, t
 - `dvh` does not react to the keyboard. By default the keyboard slides over the page and covers fixed bottom bars.
 - `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">` makes units and fixed bars follow it: Chrome on Android 108, Firefox on Android 133, Safari on iPhone 27.3.
 - Older iPhones need script: listen to `resize` and `scroll` on `visualViewport`, and lift the bar by `innerHeight - visualViewport.height - visualViewport.offsetTop`.
+- Focus set by the page on load opens the keyboard over it. Do it only for a field that the person just asked for, such as a search they opened, not on a log-in page or a long form.
 - With the keyboard open about half the screen is left. A sticky header plus a sticky footer hides the field: let one of them scroll away.
 
 ### Safe areas

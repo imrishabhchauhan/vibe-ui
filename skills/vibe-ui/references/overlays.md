@@ -53,7 +53,7 @@ not_here: {open and close motion: motion, drag to close: gestures, z-index and s
 - **Dialog size:** 400 to 480 px for a confirmation, 480 to 640 for a short form, up to 960 for two panels. Header and actions stay put; only the body scrolls. Keep the height steady between steps.
 - **First focus:** first field in a form; the safe button when the action destroys something; the title (`tabindex="-1"`) when there is text to read first.
 - **Closing:** a close button and Esc always. Backdrop click only when nothing can be lost.
-- **Actions:** one main button with Cancel beside it, in the same order across the product.
+- **Actions:** one main button with Cancel beside it, in the same order across the product. While the request runs the dialog stays open, the button is busy and a second press does nothing. A failure shows in the dialog.
 - **Backdrop:** 30 to 50% dim; blur none, or 4 px at most. A second dialog dims the first and does not blur it.
 - **Menu:** beside the trigger, never over it, 4 to 8 px gap, flips near an edge. Width 200 to 280 px. Group by job, destructive last. A check marks the current value. Search from about 10 items.
 - **Toast:** one place, at most 3. Plain message 5 seconds or more; with an action 10 or more, or until closed. Pause on hover, focus and a hidden tab. Keep it off the main action and the message box on a phone.

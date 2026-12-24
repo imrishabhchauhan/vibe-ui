@@ -9,8 +9,9 @@ not_here: {which numbers deserve a tile: app-screens, loading and empty: states,
 1. **Table** when the list can pass about 50 rows, or people compare fields. **Cards** for a small fixed set, or when a picture is how people recognize the item.
 2. **Paging.** Numbered pages with a total: find, compare, return, bulk work. "Load more": browsing newest first. Endless scroll: only feeds and logs where position and footer do not matter. Drawing only visible rows breaks the browser's Find and printing, so offer search and export.
 3. **Where the work happens.** If the server pages, the server also searches, sorts and counts. A client sort orders one page and looks correct.
-4. **Chart or not.** One number is text. Exact values are a table. A chart answers a question that you can write down. An average hides two groups: use a histogram. More than about 5 lines: highlight one, gray the rest. Two units: two charts, not two y axes.
-5. Keep these values apart in the data, not only on screen:
+4. **Keep the view in the URL** from the first version: search, filters, sort, page. Reload, Back and a shared link then show the same rows. Replace the history entry while typing, push it for a chosen filter. While new rows load, the old ones stay in place, dimmed; on the first load the header and gray rows of the page size hold the height.
+5. **Chart or not.** One number is text. Exact values are a table. A chart answers a question that you can write down. An average hides two groups: use a histogram. More than about 5 lines: highlight one, gray the rest. Two units: two charts, not two y axes.
+6. Keep these values apart in the data, not only on screen:
 
 | Value | Show |
 | --- | --- |
@@ -36,6 +37,7 @@ not_here: {which numbers deserve a tile: app-screens, loading and empty: states,
 - PostgreSQL puts nulls first in descending order, so "highest amount" opens with blanks. Ask for `NULLS LAST` both ways.
 - `aria-sort` goes on the sorted header only, with a real button inside each sortable header. Sort only columns where order answers something.
 - A new filter or search goes to page 1. Deleting the last row of the last page goes back one page.
+- Shift + click on a checkbox selects the range from the last one. The count and Clear stay in view.
 - The header checkbox selects this page. Offer "Select all 1,284 matching" as a second step, and send the filter to the server, not the ids. Before a delete the server compares the count that the person confirmed, and asks again if it differs. Report partial results ("47 archived, 3 failed") and keep the failed rows selected.
 - The bulk bar covers the toolbar in place; it must not push rows down under the pointer.
 - If the row is clickable, the name is still a real link, so open in new tab, keyboard and copy link work. Ignore the row click when text is selected or an inner control was hit.
@@ -59,7 +61,7 @@ not_here: {which numbers deserve a tile: app-screens, loading and empty: states,
 - **Links:** the name column may stay in text color, since its place and weight mark it; underline on hover. Any other linked value in a row or fact list takes the link color. One treatment per product.
 - **Actions:** the row opens the record. One frequent action may be a small visible button. The rest sit in a menu button that is always visible, not on hover only. Colored text is for links, not actions.
 - **Toolbar:** search, then 3 or 4 filters as "Status: Active", then Reset, with the count; export and Add at the end. A second row only when one is full. Rare filters go in a panel with a count of active ones.
-- **State:** filters, sort and page in the URL; column choice and density saved per person. Replace the history entry while typing, push it for a chosen filter.
+- **Column choice and density** are saved per person.
 - **Phone:** never lose data. Finding one record: each row becomes a stacked block with name, two key fields, status and menu, the rest one tap away. Comparing across rows: keep the table, scroll sideways, pin the first column. The project's rule wins.
 
 ## Prove

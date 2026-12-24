@@ -1,8 +1,8 @@
 ---
 name: flows
-owns: [sign-up, log-in, codes and email links, password reset, invites, onboarding, first run, setup checklist, permission prompts, announcements, trial and upgrade screens, cancel and delete account, rewards and streaks, assistant panels]
-open_when: "someone joins, logs in, is invited, sets up, pays, leaves, earns rewards, or talks to a built-in assistant"
-not_here: {field rules and steps: forms, streaming text and empty states: states, pricing blocks on marketing pages: landing, wording: words, dialogs: overlays}
+owns: [sign-up, log-in, codes and email links, password reset, invites, onboarding, first run, setup checklist, permission prompts, announcements, trial and upgrade screens, cancel and delete account, rewards and streaks]
+open_when: "someone joins, logs in, is invited, sets up, pays, leaves or earns rewards"
+not_here: {field rules and steps: forms, assistant in the product: ai-chat, empty states: states, pricing blocks on marketing pages: landing, wording: words, dialogs: overlays}
 ---
 # Flows
 ## Decide
@@ -20,7 +20,6 @@ not_here: {field rules and steps: forms, streaming text and empty states: states
 A multi-step tooltip tour is the last choice: people close it. Teach a feature when it is first needed.
 4. Ask a personal question only if its answer changes the next screen. At most 3, each with Skip.
 5. Rewards fit learning, health and habit products. Leave them out of staff tools.
-6. An assistant sits in a side panel when it needs the page beside it, and on a full page when the conversation is the work.
 
 ## Traps
 ### Getting in
@@ -53,19 +52,11 @@ A multi-step tooltip tour is the last choice: people close it. Teach a feature w
 - Rank effort, near peers, by choice. Do not show children ranked by ability. Mistakes never lock learning.
 - Each badge says how it was earned; a locked one says what is needed. Celebrate milestones, not taps. No guilt messages, false timers or paid chance.
 
-### Assistants
-- Show what it can read (this page, this record, everything).
-- It may read on its own. An exact order for one change that can be undone: do it, show the result with Undo. Before it sends or deletes, or changes what the user did not name, show the exact change and ask, one at a time.
-- An answer with figures links to its records and their date. If it cannot answer, it says so and names what it can do.
-- A suggestion in the page is marked "Suggested", with Accept and Dismiss, and counts as unsaved until accepted.
-- Follow-up chips: none by default. Show one only when it is a real next action for this answer.
-
 ## Defaults
 - **Entry screens:** one column up to about 440 px, one kind of question per screen, one main action, no site navigation, a real help contact. Provider buttons first if most people use them.
 - **Wizard:** the product stays visible behind it. Save every step; closing leaves a way to resume. The end shows the object that was made.
 - **Checklist:** 3 to 6 items, the next one open, done ones folded. Gone when complete.
 - **Announcement:** one at a time, once per person, never during a task, payment or log-in.
-- **Assistant:** panel 360 to 480 px, full screen on a phone. Enter sends, Shift+Enter adds a line. Stop replaces Send while it works. Steps fold into one line when done. A closed panel keeps the draft. The launcher covers no button or last row.
 
 ## Prove
 - New account on a phone: count fields and screens before the first value. Name the reason for each.
@@ -75,4 +66,3 @@ A multi-step tooltip tour is the last choice: people close it. Teach a feature w
 - Refuse each permission. Fail: a button that does nothing.
 - Start a checklist task by another route. Fail: it does not tick.
 - Switch the billing period. Fail: any number stays.
-- Ask the assistant to change data, then decline. Fail: something changed.

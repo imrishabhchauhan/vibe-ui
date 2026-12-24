@@ -1,6 +1,6 @@
 ---
 name: landing
-owns: [marketing page plan, hero, headline copy, section order, proof, product pictures, pricing blocks, FAQ, lead forms, page metadata, social images]
+owns: [marketing page plan, hero, section order, proof, product pictures, pricing blocks, FAQ, lead forms, page metadata, social images]
 open_when: "a public page must sell, explain or collect sign-ups, or needs a title, description, share image or search settings"
 not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, scroll scenes and coded demos: product-motion, field rules: forms, small interface text: words, upgrade screens in the product: flows}
 ---
@@ -12,15 +12,14 @@ not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, 
    - What the visitor uses today, and why they would switch
    - The three doubts that stop them
    - Proof you may show, with its source
-2. Write the full copy as plain text first. If it does not sell as text, layout will not save it.
+2. Write the full copy as plain text first. If it does not sell as text, layout will not save it. With the skill `vibe-copywriting` installed, it decides every sentence of the page and this file the order, the pictures and the form; the part "Copy" below is for work without it.
 3. Order sections by the visitor's questions: what is it, is it for me, does it work, how, who says so, what does it cost, what if it fails, act. Skip a question that has no real answer yet.
 4. Choose what the hero shows. Hide the headline: can a stranger name the product category from the picture alone? If not, show the product doing its main job.
 5. Give each section one job and one shape: big picture, before and after, steps, quote, table, numbers. Do not use the same shape twice in a row. After two or three dense sections comes a quiet one.
 
 ## Traps
 ### Copy
-- Read the first screens of three competitors. What they all say is what you cannot say.
-- The usual generated headline fits any company: "The all-in-one platform for modern teams", "Work smarter", "X, reimagined". Swap in a competitor's name. If it is still true, rewrite it with the object, the person and the result.
+- The usual generated headline fits any company: "The all-in-one platform for modern teams", "X, reimagined". Swap in a competitor's name. If it is still true, rewrite it with the object, the person and the result.
 - A visitor buys the result and doubts the claim. Follow each claim with its evidence in the same section, not in a proof strip far below.
 - "Get started" hides what happens next. Name the result and the cost: "Create your first invoice", then "Free for 5 clients. No card."
 - Two equal buttons split the choice. One filled action, repeated with the same words down the page; the second is a text link.
@@ -57,7 +56,7 @@ not_here: {choosing the look: taste, type sizes: type, entrance motion: motion, 
 - A demo or waitlist form that has no endpoint, or opens `mailto:`, loses leads. Build success, error and duplicate states, and keep the typed text on failure. Test without sending to real people.
 
 ## Defaults
-- Headline 3 to 10 words, subline up to 2 lines, one action, one line that removes risk. All visible at 1440 by 900 and 390 by 844 with part of the next section showing.
+- Headline 3 to 8 words, subline up to 2 lines, one action, one line that removes risk. All visible at 1440 by 900 and 390 by 844 with part of the next section showing.
 - Section gap: 128 to 200px on desktop, 64 to 96px on phones. Text and its picture sit closer than two sections do.
 - At most one "centered heading over three cards" section per page.
 - Up to three plans, at most one highlighted, the same feature order in each, real differences first.

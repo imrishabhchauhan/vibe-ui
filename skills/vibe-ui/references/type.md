@@ -1,7 +1,7 @@
 ---
 name: type
 owns: [text sizes and roles, weight, line height, letter spacing, line length, wrapping, truncation, numerals, font loading and fallback metrics, scripts beyond Latin]
-open_when: "text looks heavy, cut or uneven, its lines sit too close, a type scale or font is chosen, numbers jitter, or text moves when the font arrives"
+open_when: "text looks heavy, cut or uneven, a type scale or font is chosen, numbers jitter, or text moves when the font arrives"
 not_here: {contrast and what counts as large text: color, input zoom on phones: mobile, wording and case: words, numbers in tables: data, choosing a typeface for character: taste}
 ---
 # Type
