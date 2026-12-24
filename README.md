@@ -2,7 +2,7 @@
 
 A skill that helps AI coding agents design, review and improve user interfaces: app screens, dashboards, forms, landing pages, phone layouts, motion and interface text.
 
-The agent gets a short map, 24 topic files with the details that are easy to get wrong, and scripts that open the real page and measure it. It works in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format, with any web stack and with native apps.
+The agent gets a short map, 25 topic files with the details that are easy to get wrong, and scripts that open the real page and measure it. It works in Claude Code, Codex and other agents that read the [Agent Skills](https://agentskills.io) format, with any web stack and with native apps.
 
 ## Install
 
@@ -83,13 +83,13 @@ All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vib
 
 They also work without an agent. Run any of them with `--help`.
 
-| Script                                    | What it does                                                                                                                                                                      |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `look.mjs`                                | Opens a page at phone and laptop size, takes pictures, and checks overflow, contrast, tap targets, keyboard focus, layout shift, reduced motion, forced colors and console errors |
-| `scan.mjs`                                | Finds source patterns that break later, in most web stacks                                                                                                                        |
-| `contrast.mjs`                            | Checks one color pair and suggests the nearest one that passes                                                                                                                    |
-| `measure.mjs`                             | Lists the type, colors and spacing that a page really uses                                                                                                                        |
-| `lottie-inspect.mjs`, `lottie-render.mjs` | Check and draw Lottie files                                                                                                                                                       |
+| Script                                    | What it does                                                                                                                                                                                                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `look.mjs`                                | Opens a page at phone and laptop size, takes pictures, and checks overflow, contrast, tap targets, keyboard focus, layout shift, reduced motion, forced colors and console errors. Lists habits of a first draft apart from the faults: the same chip on every row, colored edges, tiny close buttons, rows of bare icons |
+| `scan.mjs`                                | Finds source patterns that break later, in most web stacks                                                                                                                                                                                                                                                                |
+| `contrast.mjs`                            | Checks one color pair and suggests the nearest one that passes                                                                                                                                                                                                                                                            |
+| `measure.mjs`                             | Lists the type, colors and spacing that a page really uses                                                                                                                                                                                                                                                                |
+| `lottie-inspect.mjs`, `lottie-render.mjs` | Check and draw Lottie files                                                                                                                                                                                                                                                                                               |
 
 ```
 $ node look.mjs pricing.html
@@ -111,9 +111,9 @@ The report of `look.mjs` says what was not checked. The scripts find faults; the
 
 ## What it covers
 
-Reviews, taste and direction, layout, type, color, surfaces, motion, gestures, product demos, phones, states, forms, overlays, app screens, data and charts, sign-up and payment flows, accessibility, words, landing pages, AI chat, text editors and galleries, phone apps, and notes for React, Next.js, Tailwind, Vue, Svelte, Astro, server templates, Expo, SwiftUI, Compose and Flutter.
+Reviews, a second look at every draft, taste and direction, layout, type, color, surfaces, motion, gestures, product demos, phones, states, forms, overlays, app screens, data and charts, sign-up and payment flows, accessibility, words, landing pages, AI chat, text editors and galleries, phone apps, and notes for React, Next.js, Tailwind, Vue, Svelte, Astro, server templates, Expo, SwiftUI, Compose and Flutter.
 
-An agent opens one to three of these files for a normal job, not all of them.
+An agent opens one to three of these files for a normal job, not all of them. For a screen it opens one more after the first draft: `second-look`, a list of a dozen habits that make a screen look generated, each with its limit.
 
 ## Your own taste
 
@@ -132,9 +132,18 @@ We also gave Opus 46 of these requests with the skill installed and never named:
 
 For version 1.1 we added 17 requests on 24 December 2026: a chat screen, a photo gallery, an editor, a phone form, a table and others. All points right in every run: Haiku 1 of 17 without the topic file and 13 with it. Opus had missed five of them, and got all five with it.
 
+For version 1.2 we tested whole screens on 24 December 2026: 10 open requests such as "build the page for our calibration certificates", none of them seen while we wrote the text. Another model wrote five points for each. A judge saw the pictures, measurements and code, and did not know which version it judged.
+
+| Points reached on 10 new screens | Without | Version 1.1 | Version 1.2 |
+| -------------------------------- | ------- | ----------- | ----------- |
+| Claude Opus 5.6, 2 runs          | 83%     | 80%         | 95%         |
+| Claude Sonnet 5.6, 1 run         | -       | 76%         | 86%         |
+
+Version 1.1 did not help on these points at all; that is why `second-look` exists. A strong model already avoids nested dialogs, colored edges and slogans when it builds. It still puts a chip on every row, makes rows without a real link and keeps close buttons tiny. After this test we added one line on the height of a loading form: on the three screens that load data, Sonnet went from 76% to 96% (3 runs each). Facts that nobody gave ("each request covers one type of part") are not solved: 7 in 20 screens with the skill, 6 without.
+
 Limits of these tests:
 
-- A model wrote the requests from the rules of the skill, and a model judged the answers.
+- A model wrote the requests from the rules of the skill, and a model judged the answers. For the screens a second model judged 200 of the same points; both agreed on 193.
 - In nine whole tasks, one run each, Opus did about as well without the skill in eight. The ninth was "build me a platform": with the skill the agent wrote a brief and asked first ($0.13), without it the agent built at once ($2.75).
 - Small models often do not start a skill by themselves. On the 32 hardest requests for this skill and [Vibe Performance](https://github.com/imrishabhchauhan/vibe-performance), Haiku got 23% alone, 39% with the skills installed and 67% when we called them by name.
 

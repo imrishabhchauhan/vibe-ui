@@ -26,6 +26,19 @@ test('a clean page passes every rule, with pictures', async () => {
   assert.equal(readFileSync(join(dir, '390.png')).readUInt32BE(16), 390);
 });
 
+test('habits stand apart from the faults and never fail a run', async () => {
+  pages.set('/habit', CASES['tight-button'][0][1]);
+  pages.set('/both', CASES['tight-button'][0][1].replace('<button', '<p style="width:900px">Wide</p><button'));
+  const habit = await look(`${base}/habit`);
+  assert.equal(habit.code, 0, habit.out);
+  assert.match(habit.out, /Look again[\s\S]*tight-button \(1\)[\s\S]*No faults found/);
+  const both = await look(`${base}/both`);
+  assert.equal(both.code, 1);
+  assert.match(both.out, /overflow \(1\)[\s\S]*Look again[\s\S]*tight-button \(1\)/);
+  assert.equal(both.out.match(/Look again/g).length, 1);
+  assert.doesNotMatch(both.out, /No faults found/);
+});
+
 test('what cannot be checked is exit 2, never a pass', async () => {
   const targets = [
     ['http://127.0.0.1:1', /did not load: ERR_/],

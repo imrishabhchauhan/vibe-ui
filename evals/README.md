@@ -19,5 +19,8 @@ They cost usage of your own account. A case belongs here when a strong model wit
 | role-change-waits-for-the-server | 0.50    | 1.00 |
 | platform-starts-with-a-brief     | 0.50    | 1.00 |
 | leaves-a-slow-query-alone        | 1.00    | 1.00 |
+| list-marks-the-exception         | 0.50    | 1.00 |
+
+The last case is new in version 1.2 and ran on 24 December 2026.
 
 The cases with 1.00 on both sides check that the skill does no harm: it stays out of other work and does not invent problems.

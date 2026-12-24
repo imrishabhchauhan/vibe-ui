@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- New topic file `second-look`: after the first draft of a screen the agent goes once through a dozen habits that make it look generated, each with the limit where the rule stops. Examples: the same chip on every row, a greeting as a title, tiles that count the list below them, a row with only a small "View", a tiny close button, seven icons without names, a total far from its button, a dialog that opens a dialog, a loading form shorter than the result.
+- `look.mjs` lists six of these habits under "Look again". They are not faults and do not change the exit code.
+- Buttons get about twice as much space at the sides as at top and bottom. Labels stand closer to their own field.
+- Tested on 10 new screens: 80% to 95% of the points with Claude Opus 5.6, 76% to 86% with Claude Sonnet 5.6. The README has the details and what is not solved.
+
 ## 1.1.3
 
 - Screens are built for a million users and twenty years: tried with 3 entries and with 300,000, with long names, five roles and longer languages. Search and pages come from the server, and the place of the main action, its word and the address stay.

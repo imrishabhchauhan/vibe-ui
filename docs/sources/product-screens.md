@@ -1,6 +1,6 @@
 # Sources: product screens
 
-Covers `states.md`, `forms.md`, `overlays.md`, `app-screens.md`, `data.md` and `flows.md`.
+Covers `states.md`, `forms.md`, `overlays.md`, `app-screens.md`, `data.md`, `flows.md` and `second-look.md`.
 
 - "Test" means a small page run on 2026-12-23 in Chromium 161.0.8219.4 and WebKit 27.2 on Windows. Both gave the same result unless the row says otherwise.
 - MDN rows were read in the text of the page in the public `mdn/content` repository.
@@ -77,6 +77,15 @@ Covers `states.md`, `forms.md`, `overlays.md`, `app-screens.md`, `data.md` and `
 | flows | Open redirects after log-in | https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html | 2026-12-23 |
 | flows | A refused permission does not show the prompt again | https://www.w3.org/TR/permissions/ and https://notifications.spec.whatwg.org/ | 2026-12-23 |
 | flows | Time zone from the browser | https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/resolvedOptions and test | 2026-12-23 |
+| second-look | The finished state is plain text without a background, so that attention goes to what needs action | https://design-system.service.gov.uk/patterns/complete-multiple-tasks/ | 2026-12-24 |
+| second-look | Icons need a visible name; one that shows only on hover does not help on touch screens | https://www.nngroup.com/articles/icon-usability/ | 2026-12-24 |
+| second-look | What people need often stays outside, the rest behind one clearly named step, at most two levels | https://www.nngroup.com/articles/progressive-disclosure/ | 2026-12-24 |
+| second-look | A dialog on a dialog confuses; use steps or a page | https://www.nngroup.com/articles/overlay-overload/ and https://www.nngroup.com/articles/overuse-of-overlays/ | 2026-12-24 |
+| second-look | A larger area is hit faster and with fewer errors, also around a small drawing | https://www.nngroup.com/articles/fitts-law/ | 2026-12-24 |
+| second-look | A label stands closer to its own field than to any other | https://www.nngroup.com/articles/form-design-white-space/ | 2026-12-24 |
+| second-look | A card opens as a whole through its title link, stretched with a pseudo element or followed by a script | https://inclusive-components.design/cards/ | 2026-12-24 |
+| second-look | Side padding 24 for a button 40 high was the rule, now 16 is recommended | https://m3.material.io/components/buttons/specs | 2026-12-24 |
+| second-look | The list of habits, what a strong model does without help, and where a rule goes too far | Test: 26 open tasks built with and without the text, judged blind (see README) | 2026-12-24 |
 
 ## Left out because it was not confirmed
 
@@ -93,3 +102,5 @@ Firefox, real phones, screen readers, a real input method for Chinese, Japanese 
 ## Ideas
 
 Some design ideas come from MIT-licensed skills by Emil Kowalski, Jakub Krehel and Julien Thibeaut, and are rewritten here in our own words.
+
+The list in `second-look` began with short public videos and pictures by @gkurttech ("How to unslop your UI", https://x.com/gkurttech/status/2136014514784989589) and @rxhul_9 (https://x.com/rxhul_9/status/2135791586336469305). We tested each idea, added its limit where it goes too far, and wrote it in our own words.

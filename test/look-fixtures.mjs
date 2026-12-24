@@ -10,6 +10,14 @@ export const page = (
 const words = 'This sentence is long enough to need far more room than the box around it will ever give to it.';
 const cards = '<p style="height:120px">Text</p>'.repeat(3);
 
+const rows = (state) =>
+  `<table>${Array.from({ length: 12 }, (_, i) => `<tr><td><a href="/orders/${i}">Order ${i}</a></td><td>${state(i)}</td></tr>`).join('')}</table>`;
+const CHIP = '.chip { padding: 2px 8px; border-radius: 9px; background: #e3f3e6; font-size: 13px }';
+const CROSS = '<svg width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#222"/></svg>';
+const BAR = '.bar { display: flex; gap: 8px; justify-content: space-between; align-items: center }';
+const FORM = '<form><label for="a">Name</label><input id="a"><label for="b">Card number</label><input id="b"></form>';
+const FIELD = 'label, input, small { display: block; line-height: 20px }';
+
 // rule: [[name, bad, good], ...]
 export const CASES = {
   viewport: [
@@ -332,11 +340,98 @@ export const CASES = {
       page('<p>Text</p><img src="/picture.svg" alt="A" width="20" height="20">'),
     ],
   ],
+  // Habits of a first draft
+  'same-chip': [
+    [
+      'ten of twelve rows say Active in a chip',
+      page(
+        rows((i) => `<span class="chip">${i % 6 ? 'Active' : 'Overdue'}</span>`),
+        CHIP,
+      ),
+      page(
+        rows((i) => (i % 6 ? 'Active' : '<span class="chip">Overdue</span>')),
+        CHIP,
+      ),
+    ],
+    [
+      'a queue with mixed states keeps its chips',
+      page(
+        rows(() => '<span class="chip">Paid</span>'),
+        CHIP,
+      ),
+      page(
+        rows((i) => `<span class="chip">${['New', 'Waiting', 'With legal', 'Signed'][i % 4]}</span>`),
+        CHIP,
+      ),
+    ],
+  ],
+  'edge-stripe': [
+    [
+      'colored border',
+      page('<div class="note">Your card ends in May</div>', '.note { padding: 16px; background: #fff7e0; border-left: 4px solid #e8a200 }'),
+      page('<div class="note">Your card ends in May</div>', '.note { padding: 16px; background: #fff7e0; border: 1px solid #e8a200 }'),
+    ],
+    [
+      'drawn with a pseudo element; a quote may have its line',
+      page(
+        '<div class="note">Your card ends in May</div>',
+        '.note { position: relative; padding: 16px } .note::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #06c }',
+      ),
+      page('<blockquote>Your card ends in May</blockquote>', 'blockquote { padding: 16px; border-left: 4px solid #06c }'),
+    ],
+  ],
+  'lone-icon': [
+    [
+      'close button',
+      page(`<div class="bar">Saved<button aria-label="Close">${CROSS}</button></div>`, `${BAR} button { padding: 4px; min-height: 0 }`),
+      page(`<div class="bar">Saved<button aria-label="Close">${CROSS}</button></div>`, `${BAR} button { padding: 12px }`),
+    ],
+    [
+      'the area may come from a pseudo element, a logo is no icon button',
+      page(`<div class="bar">Saved<button aria-label="Close">${CROSS}</button></div>`, `${BAR} button { padding: 0; min-height: 0 }`),
+      page(
+        `<a href="/" aria-label="Home"><svg width="140" height="24"><rect width="140" height="24"/></svg></a><div class="bar">Saved<button aria-label="Close">${CROSS}</button></div>`,
+        `${BAR} button { position: relative; padding: 0; min-height: 0 } button::after { content: ""; position: absolute; inset: -12px } a { display: inline-block }`,
+      ),
+    ],
+  ],
+  'bare-icons': [
+    [
+      'seven tools without a name',
+      page(`<div class="bar">${`<button aria-label="Tool">${CROSS}</button>`.repeat(7)}</div>`, BAR),
+      page(`<div class="bar"><button>${CROSS} Tools</button><button aria-label="Send">${CROSS}</button></div>`, BAR),
+    ],
+  ],
+  'tight-button': [
+    [
+      'equal room on all sides',
+      page('<button class="b">Save changes</button>', '.b { padding: 10px; background: #06c; color: #fff; border: 0 }'),
+      page(
+        '<button class="b">Save changes</button> <button class="full">Pay</button>',
+        '.b { padding: 10px 20px; background: #06c; color: #fff; border: 0 } .full { display: block; width: 100%; padding: 10px; background: #06c; color: #fff; border: 0 }',
+      ),
+    ],
+  ],
+  'far-label': [
+    [
+      'the same gap above and below',
+      page(FORM, `${FIELD} label, input { margin-bottom: 16px }`),
+      page(FORM, `${FIELD} label { margin-bottom: 6px } input { margin-bottom: 24px }`),
+    ],
+    [
+      'help between label and field',
+      page(FORM.replaceAll('</label>', '</label><small>As on your card</small>'), `${FIELD} label, input, small { margin-bottom: 12px }`),
+      page(
+        FORM.replaceAll('</label>', '</label><small>As on your card</small>'),
+        `${FIELD} label, small { margin-bottom: 4px } input { margin-bottom: 28px }`,
+      ),
+    ],
+  ],
 };
 
 // Nothing on this page should be reported, by any rule.
 export const CLEAN = page(
   `<header><a href="/">Home</a> <a href="/pricing">Pricing</a></header><main><h1>Clean page</h1><p>Read the <a href="/guide">guide</a> before you start.</p>
 <form><label for="n">Name</label> <input id="n"> <button>Save</button></form><img src="/picture.svg" alt="A" width="300" height="200"><div class="card">Card</div></main>`,
-  'header { display: flex; gap: 16px } header a { padding: 8px } input { font-size: 16px; min-height: 32px } img { display: block; max-width: 100%; height: auto; margin: 16px 0 } .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px } a { color: #0645ad }',
+  'header { display: flex; gap: 16px } header a { padding: 8px } button { padding: 8px 16px } input { font-size: 16px; min-height: 32px } img { display: block; max-width: 100%; height: auto; margin: 16px 0 } .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px } a { color: #0645ad }',
 );
