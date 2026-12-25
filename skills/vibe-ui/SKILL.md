@@ -4,7 +4,7 @@ description: "Use before writing, changing, reviewing or answering anything abou
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 # Vibe UI
 
@@ -62,7 +62,7 @@ They want something you advise against? Say why once and still give a version th
 | Expo, React Native, SwiftUI, Compose, Flutter, their motion included | `references/stack-native.md` |
 | Last pass over what you built or restyled | `references/second-look.md` |
 
-**Where this skill ends,** if the others are installed. `vibe-performance`: load time, slow clicks, typing or scrolling. `vibe-security`: who may see or do something. `vibe-copywriting`: words outside the product, alternative texts. `vibe-seo`: being found. `vibe-researcher`: what others say. `vibe-marketing`: offers and posts. What stutters, waiting, labels and errors stay here. A public page starts with the brief of `vibe-seo`, then the sentences, then the layout. Asked to check everything, start each that fits and give one list, worst first.
+**Where this skill ends,** if the others are installed. `vibe-performance`: load time, slow clicks, typing or scrolling. `vibe-security`: who may see or do something. `vibe-copywriting`: words outside the product, alternative texts. `vibe-seo`: being found. `vibe-researcher`: what others say. `vibe-marketing`: offers and posts. What stutters, waiting, labels and errors stay here. A public page starts with the brief of `vibe-seo`, then the sentences, then the layout. Asked to check everything, start each that fits and give one list: every fault once, worst first.
 
 ## 4. New product or page
 

@@ -47,6 +47,7 @@ const FAULTS = [
   ['a description over the limit', 'SKILL.md', (t) => t.replace('description: "', `description: "${'word '.repeat(210)}`), /the limit is 1024/],
   ['a key that some clients refuse', 'SKILL.md', (t) => t.replace('license: MIT', 'license: MIT\nmodel: best'), /"model" is not portable/],
   ['a border that forgets a sister', 'SKILL.md', (t) => t.replaceAll('`vibe-copywriting`', 'another skill'), /does not name vibe-copywriting/],
+  ['a joint check that lists a fault twice', 'SKILL.md', (t) => t.replace('every fault once, ', ''), /does not say "every fault once/],
   ['a sister that does not exist', ref(first), (t) => `${t}\nSee the skill \`vibe-poetry\`.\n`, /"vibe-poetry", which does not exist/],
   ['a README without a sister', 'README.md', (t) => t.replaceAll('imrishabhchauhan/vibe-copywriting)', 'imrishabhchauhan/gone)'), /has no link to vibe-copywriting/],
   ['two versions', 'package.json', (t) => t.replace(/"version": "[^"]+"/, '"version": "9.9.9"'), /version: \{/],

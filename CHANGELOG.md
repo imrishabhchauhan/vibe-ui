@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- A joint check with the other skills lists every fault once again. The shorter text of 1.4.0 had lost these words, and a new check now holds them.
+
 ## 1.4.0
 
 - A table on a phone starts with the job done there: one job on a list (pack, deliver, approve) gets its own view with one button that finishes it.

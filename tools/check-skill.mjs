@@ -117,6 +117,8 @@ export function checkSkill(root, { fix = false } = {}) {
   const border = /^\*\*Where this skill ends.*$/m.exec(skill)?.[0] ?? '';
   for (const other of FAMILY)
     if (other !== skillName && !border.includes(`\`${other}\``)) say('SKILL.md', `"Where this skill ends" does not name ${other}`);
+  if (border && !/every fault once, worst first/.test(border))
+    say('SKILL.md', '"Where this skill ends" does not say "every fault once, worst first"');
   for (const { file, text } of [{ file: 'SKILL.md', text: skill }, ...references])
     for (const [, other] of text.matchAll(/(?<![./\w-])`(vibe-[a-z-]+)`/g))
       if (!FAMILY.includes(other)) say(file, `names the skill "${other}", which does not exist`);
