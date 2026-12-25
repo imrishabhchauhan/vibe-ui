@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- A table on a phone starts with the job done there: one job on a list (pack, deliver, approve) gets its own view with one button that finishes it.
+- Native apps: how long and how large daily motion may be, when `.transition` in SwiftUI does nothing, and which version each kind of screen transition needs.
+- Forms: consent to marketing stands apart from the terms and says who writes, what, how often and how to stop.
+- `SKILL.md` is 7% shorter (10,748 to 9,997 bytes). For a question the agent opens the topic of the fault and a second one that fits, three at most.
+- Tested blind against 1.3.1. Hard questions (20 with Claude Opus 5.6, 50 with Claude Sonnet 5.6): no measurable difference. Ten new screens: 8.0 against 7.9 of 10 with Opus (second judge 8.1 against 7.8), 7.6 against 7.7 with Sonnet, which is inside the noise. A screen with Opus took 14% less time; the cost stayed about the same.
+
 ## 1.3.1
 
 - Names the new sister skill Vibe Marketing and says what it does.
