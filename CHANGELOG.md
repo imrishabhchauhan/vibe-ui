@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+- After a build the agent lists the 2 to 5 decisions that it took alone, numbered, each with the option it did not take, so that "1b" is a full answer. Idea: a prompt that Thariq Shihipar shared on X. Colors and sizes stay out of the list.
+- A price, limit or contact that the code also uses stands once, in the settings or in a marked block at the top of the script, and the sentence on the page is filled from there.
+- Colors: why one transparent layer for every hover makes a light button disappear on a tinted page, and what to use in its place.
+- Tested blind on 22 new build jobs, two models, two judges. The list with other options: 0 or 1 of 22 before, 21 of 22 now with Claude Opus 5.6 and 22 of 22 with Claude Sonnet 5.6. Score on the last 12 jobs: +0.7 to +0.9 of 10. No difference on 20 ordinary questions, same cost.
+- Tried and thrown away: a rule for product and price cards. The models already do this well without it.
+
 ## 1.4.1
 
 - A joint check with the other skills lists every fault once again. The shorter text of 1.4.0 had lost these words, and a new check now holds them.
