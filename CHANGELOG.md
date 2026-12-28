@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1
+
+- Lists with Add and Remove: a double click counts once. Before, the second click often removed the next row, or showed an error under a form that was just emptied.
+- Tested blind on 20 new build jobs, two models, two judges, with today's version run twice as a control: better in all 40 comparisons, +1.8 of 10 with Claude Opus 5.6 and +1.6 with Claude Sonnet 5.6. Real double clicks in a browser: 25 of 40 pages lost two or more rows before, 0 of 20 now. An answer costs about 7% more with Opus and 2% more with Sonnet, for the lines of code that do it.
+- Tried and thrown away: a rule against invented promises around a form. It made the answers of Claude Sonnet 5.6 weaker.
+
 ## 1.5.0
 
 - After a build the agent lists the 2 to 5 decisions that it took alone, numbered, each with the option it did not take, so that "1b" is a full answer. Idea: a prompt that Thariq Shihipar shared on X. Colors and sizes stay out of the list.
